@@ -12,7 +12,13 @@ const line = readFileSync(join(here, "entry.txt"), "utf8")
   .replace(/^\uFEFF/, "")
   .trim();
 
-if (line.length < 1 || line.length > 160 || line.includes("\n")) {
+// Keep the alibi anchored to the brief: the pillow, the alarm, the delay.
+if (
+  line.length < 1 ||
+  line.length > 160 ||
+  line.includes("\n") ||
+  !line.toLowerCase().includes("alarm")
+) {
   throw new Error(
     `alibi must be one line of 1-160 characters; got ${line.length}`,
   );
